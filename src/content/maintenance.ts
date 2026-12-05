@@ -4,5 +4,5 @@ export const maintenance = {
   title: "Something *refined* is on its way.",
   message:
     "Our website is briefly undergoing maintenance. Please check back soon, or reach us directly by email.",
-  expectedBack: "", // e.g. "Back on 10 December". Leave empty to hide.
+  expectedBack: "Back Soon", // e.g. "Back on 10 December". Leave empty to hide.
 };
