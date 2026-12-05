@@ -6,21 +6,20 @@ import { useMotionOk } from "@/hooks/useMotionOk";
 export function AnimatedWrench() {
   const ok = useMotionOk();
   return (
-    <div className="relative mx-auto my-8 grid h-24 w-24 place-items-center" aria-hidden="true">
+    <div className="relative mx-auto my-5 grid h-28 w-28 place-items-center text-gold" aria-hidden="true">
       <motion.span
-        className="absolute inset-0 rounded-full border border-dashed border-gold/40"
+        className="absolute inset-0 rounded-full border border-dashed border-current opacity-40"
         animate={ok ? { rotate: 360 } : undefined}
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       />
-      <span className="absolute inset-3 rounded-full border border-gold/20" />
+      <span className="absolute inset-2 rounded-full border border-current opacity-20" />
       <motion.svg
-        className="text-gold"
-        width="38"
-        height="38"
+        width="64"
+        height="64"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.3"
+        strokeWidth="1.2"
         strokeLinecap="round"
         strokeLinejoin="round"
         style={{ originX: 0.7, originY: 0.3 }}

@@ -14,7 +14,7 @@ export function OperationsChapter({ c, i }: { c: OpChapter; i: number }) {
   return (
     <section
       data-tone={dark ? "dark" : "light"}
-      className={cn("relative overflow-hidden py-28 md:py-48", dark ? "bg-ink text-ivory" : "bg-ivory text-ink")}
+      className={cn("relative overflow-hidden py-28 md:py-44", dark ? "bg-ink text-ivory" : "bg-ivory text-ink")}
     >
       <span
         aria-hidden="true"
@@ -26,18 +26,18 @@ export function OperationsChapter({ c, i }: { c: OpChapter; i: number }) {
         {c.n}
       </span>
       <div className="relative mx-auto grid max-w-[1600px] items-center gap-14 px-5 md:grid-cols-12 md:px-10">
-        <div className={cn("md:col-span-6", dark && "md:col-start-7 md:row-start-1")}>
+        <div className={cn("md:col-span-5", dark && "md:col-start-8 md:row-start-1")}>
           <Drift speed={30}>
             <MaskReveal slot={c.slot} variant={shapes[i % 3]} ratio={dark ? "1/1" : "4/5"} />
           </Drift>
         </div>
-        <div className={cn("md:col-span-5", dark ? "md:col-start-1 md:row-start-1" : "md:col-start-8")}>
+        <div className={cn("min-w-0 md:col-span-6", dark ? "md:col-start-1 md:row-start-1" : "md:col-start-7")}>
           <Reveal>
-            <p className={cn("label", dark ? "text-gold" : "text-gold-deep")}>{c.n}</p>
+            <p className="label text-gold">{c.n}</p>
           </Reveal>
           <SplitHeading
             text={c.title}
-            className="mt-6 font-display text-[clamp(3.5rem,8vw,8rem)] leading-[0.9] tracking-[-0.045em]"
+            className="mt-6 break-words font-display text-[clamp(2.5rem,5vw,5.5rem)] leading-[0.95] tracking-[-0.04em]"
           />
           <Reveal delay={0.2}>
             <p className={cn("mt-8 max-w-sm text-lg leading-relaxed", dark ? "text-ivory/75" : "text-ink/75")}>

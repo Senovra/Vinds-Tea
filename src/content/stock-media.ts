@@ -1,5 +1,5 @@
 // Temporary Unsplash photos (free under the Unsplash License). Shown only when
-// NEXT_PUBLIC_SHOW_STOCK=true (or review mode). A real Cloudinary file always wins.
+// NEXT_PUBLIC_SHOW_STOCK=true (or sample mode). A real Cloudinary file always wins.
 // To add photos: paste the ID from the end of an Unsplash photo URL.
 const u = (id: string, w = 1800) =>
   `https://unsplash.com/photos/${id}/download?force=true&w=${w}`;
@@ -23,10 +23,22 @@ export const stock: Record<string, string> = {
   "home/process-05": u(PEAK, 1200),
   "home/process-06": u(HARVEST, 1200),
   "home/process-07": u(ESTATE, 1200),
-  // used by pages still being redesigned (visible in review mode only)
   "about/philosophy": u(PEAK, 1800),
   "operations/hero": u(ESTATE, 2400),
-  "history/milestone-01": u(ESTATE, 1400),
+  "operations/chapter-01": u(PEAK, 1600),
+  "operations/chapter-02": u(ESTATE, 1600),
+  "operations/chapter-03": u(HARVEST, 1600),
+  "operations/factory-01": u(PEAK, 1400),
+  "operations/factory-02": u(ESTATE, 1400),
+  "operations/factory-03": u(HARVEST, 1400),
+  "operations/factory-04": u(PEAK, 1400),
+  "operations/factory-05": u(ESTATE, 1400),
+  "operations/factory-06": u(HARVEST, 1400),
+  "history/milestone-01": u(ESTATE, 1600),
+  "history/milestone-02": u(PEAK, 1600),
+  "history/milestone-03": u(HARVEST, 1600),
+  "history/milestone-04": u(ESTATE, 1600),
+  "history/milestone-05": u(PEAK, 1600),
 };
 
 // Crop focus so repeated photos feel different.
@@ -42,17 +54,8 @@ export const focus: Record<string, string> = {
   "home/process-05": "10% 70%",
   "home/process-06": "75% 30%",
   "home/process-07": "40% 85%",
-    "operations/chapter-01": u(PEAK, 1600),
-  "operations/chapter-02": u(ESTATE, 1600),
-  "operations/chapter-03": u(HARVEST, 1600),
-  "operations/factory-01": u(PEAK, 1400),
-  "operations/factory-02": u(ESTATE, 1400),
-  "operations/factory-03": u(HARVEST, 1400),
-  "operations/factory-04": u(PEAK, 1400),
-  "operations/factory-05": u(ESTATE, 1400),
-  "operations/factory-06": u(HARVEST, 1400),
-    "history/milestone-02": u(PEAK, 1600),
-  "history/milestone-03": u(HARVEST, 1600),
-  "history/milestone-04": u(ESTATE, 1600),
-  "history/milestone-05": u(PEAK, 1600),
+  "operations/chapter-02": "70% 40%",
+  "operations/chapter-03": "30% 60%",
+  "history/milestone-02": "20% 50%",
+  "history/milestone-04": "80% 30%",
 };

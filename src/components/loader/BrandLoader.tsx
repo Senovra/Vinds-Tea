@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const SEEN = "vinds-seen";
 const EASE = [0.76, 0, 0.24, 1] as const;
+const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function BrandLoader() {
   const ok = useMotionOk();
@@ -21,11 +22,11 @@ export function BrandLoader() {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
 
-    // Phase 1: the outline appears and holds. Phase 2: the fill rises.
-    const outlineMs = ok ? (seen ? 500 : 1200) : 0;
-    const fillMs = ok ? (seen ? 700 : 1100) : 0;
+    // Phase 1: the outline appears and holds. Phase 2: the water fills the letters.
+    const outlineMs = ok ? (seen ? 900 : 1900) : 0;
+    const fillMs = ok ? (seen ? 1500 : 2800) : 0;
     const minMs = outlineMs + fillMs;
-    const maxMs = seen ? 2000 : 3400;
+    const maxMs = seen ? 4200 : 6500;
     const start = performance.now();
     let finished = false;
     let raf = 0;
@@ -34,7 +35,7 @@ export function BrandLoader() {
     const loop = () => {
       if (finished) return;
       const t = Math.min(1, Math.max(0, (performance.now() - start - outlineMs) / Math.max(fillMs, 1)));
-      setCount(Math.min(99, Math.round((1 - Math.pow(1 - t, 3)) * 99)));
+      setCount(Math.min(99, Math.round(inOut(t) * 99)));
       raf = requestAnimationFrame(loop);
     };
 
@@ -51,7 +52,8 @@ export function BrandLoader() {
       setCount(100);
       document.documentElement.style.overflow = "";
       if (!ok) return release();
-      timers.push(setTimeout(release, quick ? 120 : 420));
+      // Hold on the full word for a moment before the curtain opens.
+      timers.push(setTimeout(release, quick ? 120 : 800));
     };
 
     document.documentElement.style.overflow = "hidden";
@@ -91,7 +93,7 @@ export function BrandLoader() {
       <motion.div
         className="absolute inset-x-0 top-0 h-1/2 bg-ink"
         animate={{ y: out ? "-100%" : "0%" }}
-        transition={{ duration: 1, ease: EASE }}
+        transition={{ duration: 1.1, ease: EASE }}
         onAnimationComplete={() => {
           if (out) setPhase("done");
         }}
@@ -99,12 +101,12 @@ export function BrandLoader() {
       <motion.div
         className="absolute inset-x-0 bottom-0 h-1/2 bg-ink"
         animate={{ y: out ? "100%" : "0%" }}
-        transition={{ duration: 1, ease: EASE }}
+        transition={{ duration: 1.1, ease: EASE }}
       />
       <motion.div
         className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6"
         animate={{ opacity: out ? 0 : 1, scale: out ? 1.06 : 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.6 }}
       >
         <OutlineWord progress={count} className="text-[clamp(4.5rem,18vw,16rem)]" />
         <div
@@ -119,6 +121,12 @@ export function BrandLoader() {
             <span className="tabular-nums">{String(count).padStart(3, "0")}</span>
           </div>
         </div>
+        <p
+          className="label absolute bottom-8 text-ivory/40 transition-opacity duration-700"
+          style={{ opacity: count > 0 ? 1 : 0 }}
+        >
+          Click anywhere to skip
+        </p>
       </motion.div>
     </div>
   );

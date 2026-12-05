@@ -28,11 +28,11 @@ export function IndexList({ items }: { items: readonly Item[] }) {
               onFocus={() => setActive(i)}
               className="flex w-full items-center justify-between gap-6 py-6 text-left md:py-9"
             >
-              <span className="flex items-baseline gap-6 md:gap-14">
+              <span className="flex min-w-0 items-baseline gap-6 md:gap-14">
                 <span className="label text-gold">{it.n}</span>
                 <span
                   className={cn(
-                    "font-display text-[clamp(3rem,10.5vw,10rem)] leading-[0.9] tracking-[-0.045em] transition-all duration-700",
+                    "font-display text-[clamp(2.25rem,8.5vw,9rem)] leading-[0.9] tracking-[-0.045em] transition-all duration-700",
                     open ? "translate-x-0 text-ivory" : "text-ivory/30 md:-translate-x-2"
                   )}
                 >

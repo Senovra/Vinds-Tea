@@ -3,6 +3,7 @@ import { mainNav, legalNav } from "@/content/navigation";
 import { site } from "@/content/site";
 import { contact } from "@/content/contact";
 import { location, locationLabel } from "@/content/claims";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ContactIcon, type IconName } from "@/components/ui/ContactIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -10,9 +11,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { RollText } from "@/components/ui/RollText";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { Spotlight } from "@/components/ui/Spotlight";
+import { SplitHeading } from "@/components/ui/SplitHeading";
 import { BackToTop } from "./BackToTop";
 import { CopyEmail } from "./CopyEmail";
-import { LiveClock } from "./LiveClock";
+
+const SENOVRA_LOGO =
+  "https://res.cloudinary.com/css2xcvk/image/upload/f_auto,q_auto,h_96/v1792555517/Senovra_Official_Logo_Transparent_Background.png";
 
 const head = "label mb-6 text-gold";
 const row =
@@ -33,21 +37,31 @@ export function SiteFooter() {
   return (
     <Spotlight className="bg-ink text-ivory">
       <footer data-tone="dark">
-        <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
-          <Reveal>
-            <p className="label text-gold">Wholesale &amp; export enquiries</p>
-          </Reveal>
-          <Reveal delay={0.1} className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
-            <a
-              href={`mailto:${site.email}`}
-              className="group font-display text-[clamp(2rem,6.5vw,6.5rem)] leading-none tracking-[-0.04em]"
-            >
-              <RollText text={site.email} />
-            </a>
-            <CopyEmail email={site.email} />
-          </Reveal>
+        <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-24">
+          {/* Enquiry band: compact and calm */}
+          <div className="grid items-end gap-10 border-b border-ivory/15 pb-14 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <Reveal>
+                <p className="label text-gold">Enquiries</p>
+              </Reveal>
+              <SplitHeading
+                text="Wholesale & export *enquiries*"
+                emClassName="font-serif italic text-lime"
+                className="mt-5 font-display text-[clamp(1.9rem,3.6vw,3.5rem)] leading-[1] tracking-[-0.035em]"
+              />
+            </div>
+            <Reveal delay={0.15} className="md:col-span-5 md:justify-self-end">
+              <a href={`mailto:${site.email}`} className="group block font-display text-xl tracking-[-0.01em] md:text-2xl">
+                <RollText text={site.email} />
+              </a>
+              <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <CopyEmail email={site.email} />
+                <ArrowLink href="/contact">Contact form</ArrowLink>
+              </div>
+            </Reveal>
+          </div>
 
-          <div className="mt-20 grid gap-14 border-t border-ivory/15 py-14 md:grid-cols-[1.1fr_0.8fr_0.8fr_1.6fr]">
+          <div className="grid gap-14 py-14 md:grid-cols-[1.1fr_0.8fr_0.8fr_1.6fr]">
             <div className="max-w-xs">
               <Logo className="h-20 w-20" />
               <p className="mt-6 text-sm leading-relaxed text-ivory/70">{site.description}</p>
@@ -149,23 +163,24 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-6 border-t border-ivory/15 py-8 text-xs text-ivory/50 md:flex-row md:items-center">
-            <div className="flex flex-col gap-3">
-              <LiveClock />
-              <p>
-                © {new Date().getFullYear()} {site.name}. All rights reserved.
-              </p>
-            </div>
             <p>
-              Designed and developed by{" "}
-              <a
-                href="https://www.senovra.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ivory/80 hover:text-ivory"
-              >
-                Senovra
-              </a>
+              © {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
+            <a
+              href="https://www.senovra.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Designed and developed by Senovra"
+              className="group inline-flex items-center gap-3 text-ivory/60 transition-colors hover:text-ivory"
+            >
+              <span>Designed and developed by</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={SENOVRA_LOGO}
+                alt="Senovra"
+                className="h-12 w-auto opacity-80 transition-opacity group-hover:opacity-100"
+              />
+            </a>
             <BackToTop />
           </div>
         </div>
