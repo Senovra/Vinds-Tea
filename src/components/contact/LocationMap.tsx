@@ -1,57 +1,87 @@
 "use client";
 
-import { useState } from "react";
-import { ContactIcon } from "@/components/ui/ContactIcon";
+import { useEffect, useRef } from "react";
+import "leaflet/dist/leaflet.css";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { contact } from "@/content/contact";
-import { location, locationLabel } from "@/content/claims";
+import { location } from "@/content/claims";
+
+const NAME = "Vinds Tea";
+
+// One marker: the permanent label and the pin together. The bottom tip of the pin sits
+// exactly on the coordinates, so the label can never drift away from the location.
+const pinHtml = `
+<div style="width:140px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none">
+  <span style="background:var(--surface);color:#f7f8f2;padding:8px 14px;border-radius:999px;font:500 11px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)">${NAME}</span>
+  <svg width="30" height="42" viewBox="0 0 30 42" style="margin-top:6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))">
+    <path d="M15 41S28 27 28 15A13 13 0 0 0 2 15c0 12 13 26 13 26Z" style="fill:var(--surface)" stroke="#f7f8f2" stroke-width="2"/>
+    <circle cx="15" cy="15" r="5" fill="#f7f8f2"/>
+  </svg>
+</div>`;
 
 export function LocationMap() {
-  const [live, setLive] = useState(false);
+  const { coords } = contact;
+  const ref = useRef<HTMLDivElement>(null);
+  const lat = coords?.lat;
+  const lng = coords?.lng;
+
+  useEffect(() => {
+    if (lat === undefined || lng === undefined || !ref.current) return;
+    let map: import("leaflet").Map | undefined;
+    let cancelled = false;
+
+    (async () => {
+      const mod = await import("leaflet");
+      const L = (mod as unknown as { default?: typeof mod }).default ?? mod;
+      if (cancelled || !ref.current) return;
+
+      map = L.map(ref.current, {
+        center: [lat, lng],
+        zoom: 17,
+        scrollWheelZoom: false, // the page keeps scrolling until you click the map
+        dragging: !L.Browser.mobile, // one finger scrolls the page on phones; pinch to zoom
+      });
+      map.on("click", () => map?.scrollWheelZoom.enable());
+      map.on("mouseout", () => map?.scrollWheelZoom.disable());
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+      }).addTo(map);
+
+      L.marker([lat, lng], {
+        icon: L.divIcon({ className: "", html: pinHtml, iconSize: [140, 92], iconAnchor: [70, 92] }),
+        keyboard: false,
+      }).addTo(map);
+    })();
+
+    return () => {
+      cancelled = true;
+      map?.remove();
+    };
+  }, [lat, lng]);
+
   const q = encodeURIComponent(location.address);
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+  const directions = coords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${q}`;
 
   return (
     <div className="mt-10">
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink">
-        {live ? (
-          <iframe
-            title="Vinds Tea location map"
-            src={`https://maps.google.com/maps?q=${q}&z=16&output=embed`}
-            className="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
+      {/* isolate keeps the map's internal layers from covering the header while scrolling */}
+            <div className="relative isolate z-0 aspect-video overflow-hidden rounded-2xl bg-mist">
+        {coords ? (
+          <div
+            ref={ref}
+            role="region"
+            aria-label={`Interactive map showing ${NAME}, ${location.address}`}
+            className="absolute inset-0"
           />
         ) : (
-          <>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 225"
-              preserveAspectRatio="xMidYMid slice"
-              className="absolute inset-0 h-full w-full text-ivory/15"
-              fill="none"
-              stroke="currentColor"
-            >
-              <path d="M0 56H400M0 112H400M0 168H400M100 0V225M200 0V225M300 0V225" />
-              <path d="M0 190C120 150 180 120 400 40M60 225C110 150 230 110 330 0" strokeWidth="2" />
-              <circle cx="200" cy="112" r="40" />
-              <circle cx="200" cy="112" r="80" />
-              <circle cx="200" cy="112" r="120" />
-            </svg>
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="relative grid h-14 w-14 place-items-center">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ivory/30" />
-                <span className="relative grid h-14 w-14 place-items-center rounded-full bg-ivory text-deep">
-                  <ContactIcon name="pin" />
-                </span>
-              </span>
-            </div>
-            <div className="glass-card absolute inset-x-4 bottom-4 rounded-xl p-4 text-ivory">
-              <p className="label text-ivory/60">{locationLabel}</p>
-              <p className="mt-1 text-sm leading-relaxed">{location.address}</p>
-            </div>
-          </>
+          <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-ink/70">
+            {location.address}
+          </div>
         )}
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -61,15 +91,6 @@ export function LocationMap() {
         <ArrowLink href={contact.mapLink} external>
           Open in Google Maps
         </ArrowLink>
-        {!live && (
-          <button
-            type="button"
-            onClick={() => setLive(true)}
-            className="group label inline-flex items-center gap-3 border-b border-current/30 pb-1.5 transition-colors hover:border-current"
-          >
-            View interactive map
-          </button>
-        )}
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ export const contact = {
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
     { label: locationLabel, value: location.address },
   ],
-  mapLink: "https://share.google/EMJe1h3cS43yQoDMo",
+    mapLink: "https://maps.app.goo.gl/aa3B1aGYWcBCfT9g8",
+  coords: { lat: 6.867994777470675, lng: 79.90064565060494 } as { lat: number; lng: number } | null,
   mapQuery: location.address,
 };
