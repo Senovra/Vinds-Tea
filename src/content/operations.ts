@@ -1,30 +1,43 @@
-export const operations = {
-  hero: {
-    eyebrow: "Our operations",
-    title: "[Placeholder] Manufacturing, wholesale and export",
-    intro:
-      "Vinds Tea owns and operates tea factories in Sri Lanka and supplies wholesale and export customers. Detailed copy will be supplied by the client.",
-  },
-  factories: [
-    { name: "[Factory name]", place: "[Location, Sri Lanka]", note: "Placeholder. Client to supply." },
-    { name: "[Factory name]", place: "[Location, Sri Lanka]", note: "Placeholder. Client to supply." },
-    { name: "[Factory name]", place: "[Location, Sri Lanka]", note: "Placeholder. Client to supply." },
-  ],
-  stages: [
-    "Withering", "Rolling", "Fermentation", "Drying", "Sorting", "Grading", "Packing",
-  ],
-  stageNote: "Generic stage names. Client to confirm the stages Vinds performs and supply photos.",
-  quality: {
-    title: "[Placeholder] Quality control",
-    body: "Placeholder copy. Vinds to describe its real QC process.",
-  },
-  wholesale: {
-    title: "Wholesale",
-    body: "[Placeholder] Client to describe wholesale operations.",
-  },
-  export: {
-    title: "Export",
-    body: "[Placeholder] Client to describe export operations and markets.",
-  },
-  facts: ["Number of factories", "Production capacity", "Workforce", "Export markets"],
+import { pick } from "@/lib/content";
+
+export type OpChapter = { n: string; title: string; text: string; slot: string };
+type Ops = {
+  hero: { title: string; intro: string };
+  chapters: OpChapter[];
+  factories: { name: string; place: string }[];
+  facts: { label: string; value: string }[];
+  gallery: string[];
 };
+
+// Only confirmed statements. Factories, facts and gallery stay empty until the client supplies them.
+const live: Ops = {
+  hero: {
+    title: "Our *operations*",
+    intro: "Tea manufacturing, wholesale and export, from our own factories in Sri Lanka.",
+  },
+  chapters: [
+    { n: "01", title: "Manufacture", text: "Tea made in our own factories in Sri Lanka.", slot: "operations/chapter-01" },
+    { n: "02", title: "Wholesale", text: "Tea supplied wholesale to trade customers.", slot: "operations/chapter-02" },
+    { n: "03", title: "Export", text: "Tea exported to buyers abroad.", slot: "operations/chapter-03" },
+  ],
+  factories: [],
+  facts: [],
+  gallery: [],
+};
+
+const sample: Ops = {
+  ...live,
+  factories: [
+    { name: "[Sample] Factory name", place: "[Sample] Location, Sri Lanka" },
+    { name: "[Sample] Factory name", place: "[Sample] Location, Sri Lanka" },
+  ],
+  facts: [
+    { label: "Factories", value: "00" },
+    { label: "Capacity", value: "00" },
+    { label: "Team", value: "00" },
+    { label: "Markets", value: "00" },
+  ],
+  gallery: [1, 2, 3, 4, 5, 6].map((n) => `operations/factory-0${n}`),
+};
+
+export const operations = pick(live, sample);

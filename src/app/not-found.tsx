@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[80vh] flex-col items-center justify-center bg-ivory px-6 text-center">
-      <p className="text-xs uppercase tracking-[0.4em] text-gold">404</p>
-      <h1 className="mt-4 font-display text-5xl text-forest">Page not found</h1>
-      <p className="mt-4 text-charcoal/70">The page you're looking for doesn't exist.</p>
-      <div className="mt-8">
+    <section data-tone="dark" className="flex min-h-screen flex-col items-start justify-end bg-ink px-5 pb-24 pt-40 text-ivory md:px-10">
+      <p className="outline-text font-display text-[clamp(8rem,32vw,30rem)] leading-[0.8] text-gold/70">404</p>
+      <h1 className="mt-8 font-display text-4xl tracking-[-0.03em] md:text-6xl">
+        This page <span className="font-serif italic text-lime">wandered off</span>.
+      </h1>
+      <div className="mt-10">
         <Button href="/">Back to home</Button>
       </div>
     </section>

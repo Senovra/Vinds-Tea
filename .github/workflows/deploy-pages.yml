@@ -28,10 +28,9 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://vinds-tea.site
           NEXT_PUBLIC_ALLOW_INDEXING: "false"
-          NEXT_PUBLIC_MAINTENANCE_MODE: "false"
+          NEXT_PUBLIC_SHOW_STOCK: "true"
           NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
-          NEXT_PUBLIC_PLACEHOLDER_HERO_VIDEO: ${{ vars.PLACEHOLDER_HERO_VIDEO }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

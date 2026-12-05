@@ -1,37 +1,51 @@
 import { CloudinaryImage } from "@/components/media/CloudinaryImage";
-import { PlaceholderTag } from "./PlaceholderTag";
-import { SplitHeading } from "./SplitHeading";
 import { Reveal } from "./Reveal";
+import { SplitHeading } from "./SplitHeading";
 
-type Props = { eyebrow: string; title: string; intro: string; slot?: string };
-
-export function PageHero({ eyebrow, title, intro, slot = "home/hero-poster" }: Props) {
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+  slot,
+  index,
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  slot?: string;
+  index?: string;
+}) {
   return (
-    <section className="relative overflow-hidden bg-forest px-6 pb-24 pt-44 text-ivory">
-      <div className="absolute inset-0 opacity-25 [&_span]:hidden">
-        <CloudinaryImage slot={slot} fill priority sizes="100vw" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-forest/60 to-forest" />
-      <div className="relative mx-auto max-w-7xl">
-        <Reveal afterLoader>
-          <p className="flex items-center gap-4 text-xs uppercase tracking-[0.4em] text-gold">
-            <span className="h-px w-12 bg-gold" />
-            {eyebrow}
-          </p>
-        </Reveal>
-        <SplitHeading
-          as="h1"
-          afterLoader
-          delay={0.2}
-          text={title}
-          className="mt-6 max-w-4xl font-display text-5xl font-light leading-[1.02] md:text-7xl"
-        />
-        <Reveal afterLoader delay={0.7}>
-          <p className="mt-8 max-w-xl text-ivory/80">{intro}</p>
-          <div className="mt-4">
-            <PlaceholderTag label="Copy: client to supply" />
-          </div>
-        </Reveal>
+    <section data-tone="dark" className="relative overflow-hidden bg-ink px-5 pb-20 pt-44 text-ivory md:px-10 md:pb-32 md:pt-56">
+      <div aria-hidden="true" className="absolute -right-40 -top-40 h-[40rem] w-[40rem] rounded-full bg-leaf/15 blur-[120px]" />
+      <div className="relative mx-auto grid max-w-[1600px] items-end gap-14 md:grid-cols-12">
+        <div className={slot ? "md:col-span-7" : "md:col-span-10"}>
+          <Reveal afterLoader>
+            <p className="label flex items-center gap-4 text-gold">
+              {index && <span>{index}</span>}
+              <span className="h-px w-12 bg-gold/60" />
+              {eyebrow}
+            </p>
+          </Reveal>
+          <SplitHeading
+            as="h1"
+            afterLoader
+            delay={0.2}
+            text={title}
+            emClassName="font-serif italic text-lime"
+            className="mt-8 font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] tracking-[-0.04em]"
+          />
+          {intro && (
+            <Reveal afterLoader delay={0.7}>
+              <p className="mt-10 max-w-md text-lg leading-relaxed text-ivory/75">{intro}</p>
+            </Reveal>
+          )}
+        </div>
+        {slot && (
+          <Reveal afterLoader delay={0.5} className="md:col-span-5">
+            <CloudinaryImage slot={slot} sizes="(min-width: 768px) 40vw, 100vw" />
+          </Reveal>
+        )}
       </div>
     </section>
   );

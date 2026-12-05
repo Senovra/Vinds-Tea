@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
-import { Timeline } from "@/components/history/Timeline";
+import { PageCta } from "@/components/ui/PageCta";
+import { TimelineReel } from "@/components/history/TimelineReel";
 import { history } from "@/content/history";
 
 export const metadata: Metadata = {
@@ -11,8 +12,9 @@ export const metadata: Metadata = {
 export default function HistoryPage() {
   return (
     <>
-      <PageHero {...history.hero} />
-      <Timeline milestones={history.milestones} />
+      <PageHero index="02" eyebrow="Our history" title={history.hero.title} intro={history.hero.intro} />
+      <TimelineReel milestones={history.milestones} />
+      <PageCta title="The next chapter starts with a *conversation*." />
     </>
   );
 }

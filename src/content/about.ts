@@ -1,29 +1,53 @@
-export const about = {
-  hero: {
-    eyebrow: "About us",
-    title: "[Placeholder] About Vinds Tea International",
-    intro:
-      "Placeholder copy. The company introduction will appear here once the client supplies approved wording.",
-  },
-  vision: "[Placeholder] Vision statement. Client to supply.",
-  mission: "[Placeholder] Mission statement. Client to supply.",
-  values: [
-    { title: "Value one", body: "[Placeholder] Client to supply." },
-    { title: "Value two", body: "[Placeholder] Client to supply." },
-    { title: "Value three", body: "[Placeholder] Client to supply." },
-    { title: "Value four", body: "[Placeholder] Client to supply." },
+import { pick } from "@/lib/content";
+import { site } from "./site";
+
+export type Chapter = {
+  id: string;
+  label: string;
+  body: string;
+  items?: { title: string; text: string }[];
+};
+type About = {
+  hero: { title: string; intro: string };
+  chapters: Chapter[];
+  leadership: { name: string; role: string }[];
+};
+
+const live: About = {
+  hero: { title: "About *Vinds* Tea", intro: site.description },
+  chapters: [
+    {
+      id: "introduction",
+      label: "Introduction",
+      body: "Vinds Tea International is a Sri Lankan tea manufacturer, wholesaler and exporter, with tea factories of its own.",
+    },
+  ],
+  leadership: [],
+};
+
+const sample: About = {
+  ...live,
+  chapters: [
+    ...live.chapters,
+    { id: "vision", label: "Vision", body: "[Sample] Vision statement, to be supplied and approved by the client." },
+    { id: "mission", label: "Mission", body: "[Sample] Mission statement, to be supplied and approved by the client." },
+    {
+      id: "values",
+      label: "Values",
+      body: "[Sample] The values that guide the company, in the client's own words.",
+      items: [
+        { title: "[Sample] Value one", text: "[Sample] Supplied by the client." },
+        { title: "[Sample] Value two", text: "[Sample] Supplied by the client." },
+        { title: "[Sample] Value three", text: "[Sample] Supplied by the client." },
+        { title: "[Sample] Value four", text: "[Sample] Supplied by the client." },
+      ],
+    },
   ],
   leadership: [
-    { name: "[Name]", role: "[Title]" },
-    { name: "[Name]", role: "[Title]" },
-    { name: "[Name]", role: "[Title]" },
+    { name: "[Sample] Name", role: "[Sample] Title" },
+    { name: "[Sample] Name", role: "[Sample] Title" },
+    { name: "[Sample] Name", role: "[Sample] Title" },
   ],
-  quality: {
-    title: "[Placeholder] Our approach to quality",
-    body: "Placeholder copy. Vinds to describe its real quality approach.",
-  },
-  philosophy: {
-    title: "[Placeholder] Company philosophy",
-    body: "Placeholder copy. Client to supply.",
-  },
 };
+
+export const about = pick(live, sample);

@@ -18,24 +18,36 @@ export function SplitHeading({
   text,
   as: Tag = "h2",
   className,
-  emClassName = "italic text-gold",
+  emClassName = "font-serif italic text-gold",
   delay = 0,
   afterLoader = false,
 }: Props) {
   const ok = useMotionOk();
   const loaded = useLoaderDone();
 
+  let em = false;
+  const words = text.split(" ").map((raw) => {
+    let w = raw;
+    if (w.startsWith("*")) {
+      em = true;
+      w = w.slice(1);
+    }
+    const isEm = em;
+    if (w.replace(/[.,;:!?]+$/, "").endsWith("*")) {
+      w = w.replace("*", "");
+      em = false;
+    }
+    return { w, isEm };
+  });
+
   return (
     <Tag className={className} aria-label={text.replace(/\*/g, "")}>
-      {text.split(" ").map((w, i) => {
-        const m = w.match(/^\*(.+?)\*([.,;:!?]*)$/);
-        const label = m ? m[1] + m[2] : w;
-        const cls = cn("inline-block", m && emClassName);
-
+      {words.map(({ w, isEm }, i) => {
+        const cls = cn("inline-block", isEm && emClassName);
         if (!ok) {
           return (
             <span key={i} aria-hidden="true">
-              <span className={cls}>{label}</span>{" "}
+              <span className={cls}>{w}</span>{" "}
             </span>
           );
         }
@@ -50,7 +62,7 @@ export function SplitHeading({
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 1, delay: delay + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               >
-                {label}
+                {w}
               </motion.span>
             </span>{" "}
           </span>

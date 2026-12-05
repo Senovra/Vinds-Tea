@@ -1,55 +1,37 @@
-import { site } from "./site";
+import { confirmedActivities } from "./claims";
 
 export const home = {
   hero: {
-    eyebrow: "Vinds Tea International · Sri Lanka",
-    headline: "Tea, *crafted* in Sri Lanka.",
-    sub: site.description,
+    headline: "Made in Sri Lanka. *Meant* for the world.",
+    labels: confirmedActivities(),
+    place: "Sri Lanka",
   },
-  marquee: ["Manufacturing", "Wholesale", "Export", "Sri Lanka"],
-  intro: {
-    eyebrow: "Who we are",
-    title: "A Sri Lankan tea house, *built* on its own factories.",
-    body: "Placeholder copy. A short introduction to Vinds Tea International will appear here once the client supplies approved wording.",
+  statement:
+    "Vinds Tea International is a Sri Lankan tea manufacturer, wholesaler and exporter, with tea factories of its own.",
+  index: {
+    title: "Three ways we *work*.",
+    items: [
+      { n: "01", title: "Manufacture", text: "Tea made in our own factories in Sri Lanka.", slot: "home/index-manufacture" },
+      { n: "02", title: "Wholesale", text: "Tea supplied wholesale to trade customers.", slot: "home/index-wholesale" },
+      { n: "03", title: "Export", text: "Tea exported to buyers abroad.", slot: "home/index-export" },
+    ],
   },
-  stats: [
-    { value: "00", label: "Years of operation" },
-    { value: "00", label: "Factories" },
-    { value: "00", label: "Production capacity" },
-    { value: "00", label: "Markets served" },
-  ],
-  capabilities: {
-    eyebrow: "What we do",
-    title: "From the *estate* to the world.",
-  },
-  pillars: [
-    { n: "01", title: "Manufacturing", text: "[Placeholder] Our own tea factories in Sri Lanka. Client to supply details.", slot: "home/cap-manufacturing" },
-    { n: "02", title: "Wholesale", text: "[Placeholder] Wholesale supply. Client to supply details.", slot: "home/cap-wholesale" },
-    { n: "03", title: "Export", text: "[Placeholder] Export to international markets. Client to supply details.", slot: "home/cap-export" },
-  ],
+  // General tea knowledge, NOT a statement of Vinds' own process.
   process: {
-    eyebrow: "Our process",
-    title: "From leaf to *cup*.",
-    note: "Generic stages. Client to confirm the stages Vinds performs.",
-    stages: ["Withering", "Rolling", "Fermentation", "Drying", "Sorting", "Packing"],
-  },
-  factory: {
-    eyebrow: "Our factories",
-    title: "Where the leaf *becomes* tea.",
-    caption: "Placeholder image. Factory photography will appear here.",
-  },
-  recognition: {
-    eyebrow: "Quality & recognition",
-    title: "Quality, *recognised*.",
-    body: "Certifications and awards will appear here once supplied by the client.",
-  },
-  history: {
-    eyebrow: "Our history",
-    title: "A story *rooted* in the island.",
-    body: "Placeholder copy. A preview of the company timeline will appear here once milestones and dates are confirmed by the client.",
+    eyebrow: "The craft",
+    title: "How tea is *made*",
+    note: "The general journey of a tea leaf, from the bush to the pack.",
+    stages: [
+      { title: "Plucking", text: "Tea begins with the young shoots of the tea bush, typically a bud and its first leaves, picked by hand or by shears.", slot: "home/process-01" },
+      { title: "Withering", text: "Fresh leaf is spread out and air moves through it. It softens and loses moisture so it can be rolled without breaking.", slot: "home/process-02" },
+      { title: "Rolling", text: "The leaf is rolled and twisted, breaking its cells and releasing the juices that shape flavour.", slot: "home/process-03" },
+      { title: "Oxidation", text: "Exposed to air, the leaf darkens and develops colour and aroma. Timing decides the character of the tea.", slot: "home/process-04" },
+      { title: "Drying", text: "Hot air stops the oxidation and dries the leaf until it is stable and ready to store.", slot: "home/process-05" },
+      { title: "Sorting", text: "The dried tea is sifted and graded by leaf size and style.", slot: "home/process-06" },
+      { title: "Packing", text: "The tea is weighed, packed and prepared for dispatch.", slot: "home/process-07" },
+    ],
   },
   cta: {
-    title: "Let's talk *business*.",
-    body: "For wholesale and export enquiries, get in touch with our team.",
+    title: "Start a *conversation*.",
   },
-};
+} as const;

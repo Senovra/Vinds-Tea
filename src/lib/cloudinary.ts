@@ -1,10 +1,11 @@
 import { env } from "./env";
+import { mediaMap } from "@/content/media-map";
 
 export const hasCloudinary = env.cloudName.length > 0;
 
 const root = `https://res.cloudinary.com/${env.cloudName}`;
 
-export const publicId = (slot: string) => `vinds/${slot}`;
+export const publicId = (slot: string) => mediaMap[slot]?.id ?? `vinds/${slot}`;
 
 export function imageUrl(id: string, width: number) {
   return `${root}/image/upload/f_auto,q_auto,c_limit,w_${width}/${id}`;

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
+import { pages, isVisible } from "@/content/pages";
 
 export const dynamic = "force-static";
 
-const routes = ["", "/about", "/history", "/operations", "/quality", "/contact", "/privacy", "/terms"];
+const routes = ["", ...pages.filter((p) => isVisible(p.status)).map((p) => p.href)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((r) => ({

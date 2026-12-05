@@ -1,28 +1,19 @@
-import { HeroSection } from "@/components/home/HeroSection";
-import { Marquee } from "@/components/ui/Marquee";
-import { IntroSection } from "@/components/home/IntroSection";
-import { HorizontalShowcase } from "@/components/home/HorizontalShowcase";
-import { StatsSection } from "@/components/home/StatsSection";
+import { HeroStage } from "@/components/home/HeroStage";
+import { IntroCollage } from "@/components/home/IntroCollage";
+import { IndexSection } from "@/components/home/IndexSection";
 import { ProcessDial } from "@/components/home/ProcessDial";
-import { FactoryShowcase } from "@/components/home/FactoryShowcase";
-import { RecognitionPreview } from "@/components/home/RecognitionPreview";
-import { HistoryPreview } from "@/components/home/HistoryPreview";
-import { EnquiryCta } from "@/components/home/EnquiryCta";
-import { home } from "@/content/home";
+import { FaqSection } from "@/components/home/FaqSection";
+import { ClosingCta } from "@/components/home/ClosingCta";
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <Marquee items={home.marquee} />
-      <IntroSection />
-      <HorizontalShowcase />
-      <StatsSection />
+      <HeroStage />
+      <IntroCollage />
+      <IndexSection />
       <ProcessDial />
-      <FactoryShowcase />
-      <RecognitionPreview />
-      <HistoryPreview />
-      <EnquiryCta />
+      <FaqSection />
+      <ClosingCta />
     </>
   );
 }

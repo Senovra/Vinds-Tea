@@ -8,12 +8,12 @@ export function LocationMap() {
           <iframe
             title="Vinds Tea location map"
             src={`https://maps.app.goo.gl/UjDG61jUcJQhBNKe8`}
-            className="h-full w-full border-0"
+            className="h-full w-full border-0 grayscale transition-[filter] duration-700 hover:grayscale-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-charcoal/60">
+          <div className="flex h-full items-center justify-center text-sm text-ink/60">
             Map appears once the address is added
           </div>
         )}

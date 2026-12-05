@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { location, locationLabel } from "./claims";
 
 export const contact = {
   hero: {
@@ -8,11 +9,8 @@ export const contact = {
   },
   details: [
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { label: "Head office", value: "144/6, 15th Lane, Edirisinghe Rd, Nugegoda, Sri Lanka" },
-    { label: "Phone", value: "[Phone number: client to supply]" },
-    { label: "Hours", value: "[Business hours: client to supply]" },
+    { label: locationLabel, value: location.address },
   ],
   mapLink: "https://share.google/EMJe1h3cS43yQoDMo",
-  // Paste the address (or "Vinds Tea International, <town>") here to show the embedded map
-    mapQuery: "144/6, 15th Lane, Edirisinghe Rd, Nugegoda, Sri Lanka",
+  mapQuery: location.address,
 };

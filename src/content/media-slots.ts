@@ -16,7 +16,7 @@ export function slotMeta(key: string): Slot {
   return (
     known[key] ?? {
       ratio: key.startsWith("history/") ? "4/3" : "3/2",
-      alt: `Vinds Tea ${key.split("/").join(" ")}`,
+      alt: "",
       label: key.split("/").join(" / "),
     }
   );

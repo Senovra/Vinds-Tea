@@ -1,11 +1,25 @@
 @theme {
+  /* Core: ink-dominant */
+  --color-ink: #121612;
+  --color-ink-2: #1a201a;
+  --color-charcoal: #202820;
+  --color-ivory: #f7f8f2;
+  --color-mist: #e8ece6;
+  --color-paper: #ffffff;
+
+  /* Brand accents: used sparingly */
   --color-leaf: #469d32;
   --color-forest: #24552a;
-  --color-moss: #1a3a22;
-  --color-night: #08140c;
-  --color-lime: #9be36d;
   --color-gold: #c6a45a;
-  --color-ivory: #f7f8f2;
-  --color-charcoal: #202820;
-  --color-mist: #e8ece6;
+  --color-gold-deep: #7d6224; /* gold for text on light backgrounds (AA contrast) */
+
+  /* Compatibility with existing components until they are redesigned */
+  --color-night: #121612;
+  --color-moss: #1a201a;
+  --color-lime: #7fcf62;
+
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }

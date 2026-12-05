@@ -3,18 +3,18 @@
     scroll-behavior: smooth;
   }
   body {
-    background: var(--color-night);
+    background: var(--color-ink);
     color: var(--color-charcoal);
-    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
     background: var(--color-leaf);
-    color: white;
+    color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

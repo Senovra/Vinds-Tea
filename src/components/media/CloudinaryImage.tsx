@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { slotMeta } from "@/content/media-slots";
-import { stock } from "@/content/stock-media";
+import { stock, focus } from "@/content/stock-media";
 import { hasCloudinary, imageSrcSet, imageUrl, publicId } from "@/lib/cloudinary";
 import { env } from "@/lib/env";
 import { MediaPlaceholder } from "./MediaPlaceholder";
@@ -25,7 +25,7 @@ export function CloudinaryImage({
   className,
 }: Props) {
   const s = slotMeta(slot);
-  const stockUrl = stock[slot];
+    const stockUrl = env.showStock ? stock[slot] : undefined;
   // stage 0 = Cloudinary, 1 = stock photo, 2 = branded placeholder
   const [stage, setStage] = useState<0 | 1 | 2>(hasCloudinary ? 0 : stockUrl ? 1 : 2);
   const ref = useRef<HTMLImageElement>(null);
@@ -59,6 +59,7 @@ export function CloudinaryImage({
         src={fromCloud ? imageUrl(id, 1200) : stockUrl}
         srcSet={fromCloud ? imageSrcSet(id) : undefined}
         sizes={fromCloud ? sizes : undefined}
+        style={!fromCloud ? { objectPosition: focus[slot] } : undefined}
         alt={s.alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}

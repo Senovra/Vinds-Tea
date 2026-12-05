@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
     <img
       src="/placeholders/logo.jpg"
       alt="Vinds Tea"
-      className={cn("rounded-md object-cover", className)}
+      className={cn("block object-contain", className)}
     />
   );
 }

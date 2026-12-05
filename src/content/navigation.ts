@@ -1,12 +1,4 @@
-export const mainNav = [
-  { label: "About", href: "/about" },
-  { label: "History", href: "/history" },
-  { label: "Operations", href: "/operations" },
-  { label: "Quality", href: "/quality" },
-  { label: "Contact", href: "/contact" },
-] as const;
+import { pages, isVisible } from "./pages";
 
-export const legalNav = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
-] as const;
+export const mainNav = pages.filter((p) => !p.legal && isVisible(p.status));
+export const legalNav = pages.filter((p) => p.legal && isVisible(p.status));
