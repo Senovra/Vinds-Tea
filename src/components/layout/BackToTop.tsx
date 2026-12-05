@@ -18,7 +18,7 @@ export function BackToTop() {
       <span className="relative grid h-14 w-14 place-items-center">
         <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" strokeOpacity="0.2" />
-          <motion.circle cx="28" cy="28" r="26" fill="none" stroke="#C6A45A" strokeWidth="1.5" style={{ pathLength }} />
+          <motion.circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" className="text-gold" strokeWidth="1.5" style={{ pathLength }} />
         </svg>
         <ArrowIcon className="-rotate-45 transition-transform duration-500 group-hover:-translate-y-1" />
       </span>

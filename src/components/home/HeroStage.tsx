@@ -73,7 +73,7 @@ export function HeroStage() {
           <motion.div className="absolute inset-0" style={ok ? { clipPath: clip } : undefined}>
             <CloudinaryImage slot="home/hero-poster" fill priority sizes="100vw" />
             <HeroVideo />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/55" />
+            <div className="absolute inset-0 bg-gradient-to-t from-shade/85 via-shade/10 to-shade/55" />
           </motion.div>
         </motion.div>
 

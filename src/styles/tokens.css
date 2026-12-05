@@ -1,25 +1,54 @@
+/* Theme roles. Section tone (data-tone) decides which role a class resolves to. */
+:root,
+[data-theme="leaf"] {
+  --surface: #469d32; /* dark-section background */
+  --surface-2: #3b8a2a;
+  --deep: #1f4d22; /* text and lines on light sections */
+  --accent: #f7f8f2; /* buttons, chips, progress on dark sections */
+  --accent-text: #ffffff; /* emphasised words on dark sections */
+  --label: #f7f8f2; /* small labels on dark sections */
+  --label-light: #2f6b25; /* small labels on light sections */
+  --shade: #1b4a16; /* overlays on photos and video */
+}
+[data-theme="forest"] {
+  --surface: #076d42;
+  --surface-2: #055a37;
+  --deep: #043f27;
+  --accent: #dcc27e;
+  --accent-text: #e6d29a;
+  --label: #dcc27e;
+  --label-light: #076d42;
+  --shade: #03301e;
+}
+
 @theme {
-  /* Core: ink-dominant */
-  --color-ink: #121612;
-  --color-ink-2: #1a201a;
-  --color-charcoal: #202820;
+  --color-ink: var(--surface);
+  --color-ink-2: var(--surface-2);
+  --color-night: var(--surface);
+  --color-moss: var(--surface-2);
+  --color-deep: var(--deep);
+  --color-shade: var(--shade);
+  --color-leaf: var(--accent);
+  --color-lime: var(--accent-text);
+  --color-gold: var(--label);
+  --color-gold-deep: var(--label-light);
+
+  --color-forest: #24552a;
   --color-ivory: #f7f8f2;
+  --color-charcoal: #202820;
   --color-mist: #e8ece6;
   --color-paper: #ffffff;
-
-  /* Brand accents: used sparingly */
-  --color-leaf: #469d32;
-  --color-forest: #24552a;
-  --color-gold: #c6a45a;
-  --color-gold-deep: #7d6224; /* gold for text on light backgrounds (AA contrast) */
-
-  /* Compatibility with existing components until they are redesigned */
-  --color-night: #121612;
-  --color-moss: #1a201a;
-  --color-lime: #7fcf62;
 
   --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+/* Inside a light section, the same class names resolve to the deep green and brand green. */
+[data-tone="light"] {
+  --color-ink: var(--deep);
+  --color-leaf: var(--surface);
+  --color-lime: var(--deep);
+  --color-gold: var(--label-light);
 }

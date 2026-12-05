@@ -24,9 +24,9 @@ export function OutlineWord({
           <span
             key={i}
             className="animate-letterin relative mx-[0.07em] inline-block"
-            style={{ animationDelay: `${i * 0.16}s` }}
+            style={{ animationDelay: `${i * 0.14}s` }}
           >
-            <span className="outline-text block text-gold/70">{ch}</span>
+            <span className="outline-text block text-gold/90">{ch}</span>
             <span
               className={cn(
                 "absolute inset-0 block bg-gradient-to-b from-ivory via-[#f1e9d2] to-[#e2cf9c] bg-clip-text text-transparent",

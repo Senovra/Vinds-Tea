@@ -51,4 +51,8 @@ export const focus: Record<string, string> = {
   "operations/factory-04": u(PEAK, 1400),
   "operations/factory-05": u(ESTATE, 1400),
   "operations/factory-06": u(HARVEST, 1400),
+    "history/milestone-02": u(PEAK, 1600),
+  "history/milestone-03": u(HARVEST, 1600),
+  "history/milestone-04": u(ESTATE, 1600),
+  "history/milestone-05": u(PEAK, 1600),
 };

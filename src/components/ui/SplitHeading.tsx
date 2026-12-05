@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { useMotionOk } from "@/hooks/useMotionOk";
 import { useLoaderDone } from "@/hooks/useLoaderDone";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,10 @@ export function SplitHeading({
 }: Props) {
   const ok = useMotionOk();
   const loaded = useLoaderDone();
+  const ref = useRef<HTMLHeadingElement>(null);
+  // Watch the heading itself (never a clipped word), so every word always reveals.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+  const show = afterLoader ? loaded : inView;
 
   let em = false;
   const words = text.split(" ").map((raw) => {
@@ -41,7 +46,7 @@ export function SplitHeading({
   });
 
   return (
-    <Tag className={className} aria-label={text.replace(/\*/g, "")}>
+    <Tag ref={ref} className={className} aria-label={text.replace(/\*/g, "")}>
       {words.map(({ w, isEm }, i) => {
         const cls = cn("inline-block", isEm && emClassName);
         if (!ok) {
@@ -57,9 +62,7 @@ export function SplitHeading({
               <motion.span
                 className={cls}
                 initial={{ y: "115%" }}
-                animate={afterLoader ? { y: loaded ? "0%" : "115%" } : undefined}
-                whileInView={afterLoader ? undefined : { y: "0%" }}
-                viewport={{ once: true, margin: "-60px" }}
+                animate={{ y: show ? "0%" : "115%" }}
                 transition={{ duration: 1, delay: delay + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
               >
                 {w}

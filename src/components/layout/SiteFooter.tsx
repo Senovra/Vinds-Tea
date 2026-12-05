@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { mainNav, legalNav } from "@/content/navigation";
 import { site } from "@/content/site";
+import { contact } from "@/content/contact";
 import { location, locationLabel } from "@/content/claims";
+import { ContactIcon, type IconName } from "@/components/ui/ContactIcon";
 import { Logo } from "@/components/ui/Logo";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Reveal } from "@/components/ui/Reveal";
@@ -19,27 +21,59 @@ const social =
   "flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory/80 transition-colors duration-300";
 
 export function SiteFooter() {
+  const rows: { icon: IconName; label: string; text: string; href?: string }[] = [
+    { icon: "pin", label: locationLabel, text: location.address, href: contact.mapLink },
+    { icon: "mail", label: "Email", text: site.email, href: `mailto:${site.email}` },
+    ...(site.phone
+      ? [{ icon: "phone" as IconName, label: "Phone", text: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` }]
+      : []),
+    ...(site.hours ? [{ icon: "clock" as IconName, label: "Hours", text: site.hours }] : []),
+  ];
+
   return (
     <Spotlight className="bg-ink text-ivory">
       <footer data-tone="dark">
-        <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-36">
+        <div className="mx-auto max-w-[1600px] px-5 pt-24 md:px-10 md:pt-32">
           <Reveal>
             <p className="label text-gold">Wholesale &amp; export enquiries</p>
           </Reveal>
           <Reveal delay={0.1} className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
             <a
               href={`mailto:${site.email}`}
-              className="group font-display text-[clamp(2.25rem,8vw,8rem)] leading-none tracking-[-0.04em]"
+              className="group font-display text-[clamp(2rem,6.5vw,6.5rem)] leading-none tracking-[-0.04em]"
             >
               <RollText text={site.email} />
             </a>
             <CopyEmail email={site.email} />
           </Reveal>
 
-          <div className="mt-24 grid gap-14 border-t border-ivory/15 py-14 md:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
+          <div className="mt-20 grid gap-14 border-t border-ivory/15 py-14 md:grid-cols-[1.1fr_0.8fr_0.8fr_1.6fr]">
             <div className="max-w-xs">
               <Logo className="h-20 w-20" />
               <p className="mt-6 text-sm leading-relaxed text-ivory/70">{site.description}</p>
+              <ul className="mt-8 flex gap-3">
+                {site.socials.map((s) => (
+                  <li key={s.name}>
+                    <Magnetic strength={0.35}>
+                      {s.href ? (
+                        <a
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={s.name}
+                          className={`${social} hover:border-lime hover:bg-lime hover:text-ink`}
+                        >
+                          <SocialIcon name={s.icon} />
+                        </a>
+                      ) : (
+                        <span role="img" aria-label={`${s.name} (coming soon)`} className={social}>
+                          <SocialIcon name={s.icon} />
+                        </span>
+                      )}
+                    </Magnetic>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <nav aria-label="Footer">
@@ -78,32 +112,38 @@ export function SiteFooter() {
               )}
             </div>
 
-            <div className="max-w-xs">
-              <p className={head}>{locationLabel}</p>
-              <p className="text-sm leading-relaxed text-ivory/70">{location.address}</p>
-              {/* Paste a real URL into site.ts to activate each icon. */}
-              <ul className="mt-8 flex gap-3">
-                {site.socials.map((s) => (
-                  <li key={s.name}>
-                    <Magnetic strength={0.35}>
-                      {s.href ? (
+            <div>
+              <p className={head}>Contact</p>
+              <ul className="space-y-5">
+                {rows.map((r) => {
+                  const inner = (
+                    <>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ivory/25 text-ivory/80 transition-colors duration-300 group-hover/c:border-lime group-hover/c:bg-lime group-hover/c:text-ink">
+                        <ContactIcon name={r.icon} />
+                      </span>
+                      <span>
+                        <span className="label block text-ivory/50">{r.label}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-ivory/85">{r.text}</span>
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={r.label}>
+                      {r.href ? (
                         <a
-                          href={s.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={s.name}
-                          className={`${social} hover:border-lime hover:bg-lime hover:text-ink`}
+                          href={r.href}
+                          target={r.href.startsWith("http") ? "_blank" : undefined}
+                          rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="group/c flex items-start gap-4"
                         >
-                          <SocialIcon name={s.icon} />
+                          {inner}
                         </a>
                       ) : (
-                        <span role="img" aria-label={`${s.name} (coming soon)`} className={social}>
-                          <SocialIcon name={s.icon} />
-                        </span>
+                        <div className="flex items-start gap-4">{inner}</div>
                       )}
-                    </Magnetic>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

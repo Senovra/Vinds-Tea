@@ -4,12 +4,14 @@ export type OpChapter = { n: string; title: string; text: string; slot: string }
 type Ops = {
   hero: { title: string; intro: string };
   chapters: OpChapter[];
+  brief: { title: string; text: string }[];
   factories: { name: string; place: string }[];
   facts: { label: string; value: string }[];
   gallery: string[];
 };
 
-// Only confirmed statements. Factories, facts and gallery stay empty until the client supplies them.
+// Only confirmed statements, plus guidance for buyers. Factories, facts and gallery
+// appear once the client supplies them.
 const live: Ops = {
   hero: {
     title: "Our *operations*",
@@ -19,6 +21,12 @@ const live: Ops = {
     { n: "01", title: "Manufacture", text: "Tea made in our own factories in Sri Lanka.", slot: "operations/chapter-01" },
     { n: "02", title: "Wholesale", text: "Tea supplied wholesale to trade customers.", slot: "operations/chapter-02" },
     { n: "03", title: "Export", text: "Tea exported to buyers abroad.", slot: "operations/chapter-03" },
+  ],
+  brief: [
+    { title: "The tea", text: "The type and grade of tea you are looking for." },
+    { title: "Quantity", text: "The volumes you need and how often." },
+    { title: "Destination", text: "Where the tea needs to be delivered." },
+    { title: "Timing", text: "When you need it, and any key dates." },
   ],
   factories: [],
   facts: [],

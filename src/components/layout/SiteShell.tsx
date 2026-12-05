@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollProgress } from "./ScrollProgress";
 import { RouteGate } from "./RouteGate";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 import { BrandLoader } from "@/components/loader/BrandLoader";
 import { MaintenanceScreen } from "@/components/maintenance/MaintenanceScreen";
 
@@ -16,17 +17,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <ScrollProgress />
       <SkipLink />
       <SiteHeader />
-      <div
-        aria-hidden="true"
-        className="grain pointer-events-none fixed inset-0 z-[80] opacity-[0.04]"
-      />
+      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[80] opacity-[0.04]" />
       <main id="main">
         <RouteGate>{children}</RouteGate>
       </main>
       <SiteFooter />
-      {env.reviewMode && (
-        <div className="label fixed bottom-3 left-3 z-[70] bg-gold px-2 py-1.5 text-ink">
-          Review mode
+      <ThemeSwitcher />
+      {env.showSamples && (
+        <div className="label fixed bottom-3 left-3 z-[70] bg-white px-3 py-2 text-neutral-800 shadow-lg">
+          Design preview · sample content
         </div>
       )}
     </>

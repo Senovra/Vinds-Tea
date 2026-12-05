@@ -21,9 +21,11 @@ export function BrandLoader() {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
 
-    // First visit ~1.7s minimum, repeat loads ~0.7s, reduced motion: none.
-    const minMs = ok ? (seen ? 800 : 2000) : 0;
-    const maxMs = seen ? 1600 : 2800;
+    // Phase 1: the outline appears and holds. Phase 2: the fill rises.
+    const outlineMs = ok ? (seen ? 500 : 1200) : 0;
+    const fillMs = ok ? (seen ? 700 : 1100) : 0;
+    const minMs = outlineMs + fillMs;
+    const maxMs = seen ? 2000 : 3400;
     const start = performance.now();
     let finished = false;
     let raf = 0;
@@ -31,7 +33,7 @@ export function BrandLoader() {
 
     const loop = () => {
       if (finished) return;
-      const t = Math.min(1, (performance.now() - start) / Math.max(minMs, 1));
+      const t = Math.min(1, Math.max(0, (performance.now() - start - outlineMs) / Math.max(fillMs, 1)));
       setCount(Math.min(99, Math.round((1 - Math.pow(1 - t, 3)) * 99)));
       raf = requestAnimationFrame(loop);
     };
@@ -49,7 +51,7 @@ export function BrandLoader() {
       setCount(100);
       document.documentElement.style.overflow = "";
       if (!ok) return release();
-      timers.push(setTimeout(release, quick ? 120 : 380));
+      timers.push(setTimeout(release, quick ? 120 : 420));
     };
 
     document.documentElement.style.overflow = "hidden";
@@ -105,11 +107,14 @@ export function BrandLoader() {
         transition={{ duration: 0.5 }}
       >
         <OutlineWord progress={count} className="text-[clamp(4.5rem,18vw,16rem)]" />
-                <div className="mt-14 w-[min(70vw,28rem)]">
-          <div className="relative h-px bg-ivory/10">
-            <span className="absolute inset-y-0 left-0 bg-ivory/60" style={{ width: `${count}%` }} />
+        <div
+          className="mt-14 w-[min(70vw,28rem)] transition-opacity duration-700"
+          style={{ opacity: count > 0 ? 1 : 0 }}
+        >
+          <div className="relative h-px bg-ivory/15">
+            <span className="absolute inset-y-0 left-0 bg-ivory/70" style={{ width: `${count}%` }} />
           </div>
-          <div className="label mt-4 flex justify-between text-ivory/40">
+          <div className="label mt-4 flex justify-between text-ivory/50">
             <span>Vinds Tea International</span>
             <span className="tabular-nums">{String(count).padStart(3, "0")}</span>
           </div>

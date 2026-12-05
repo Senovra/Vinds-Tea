@@ -95,7 +95,7 @@ export function TimelineReel({ milestones }: { milestones: readonly Milestone[] 
             transition={{ duration: 1.2, ease: EASE }}
           >
             <CloudinaryImage slot={m.slot} fill sizes="100vw" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-shade/90 via-shade/30 to-shade/60" />
           </motion.div>
         </AnimatePresence>
 

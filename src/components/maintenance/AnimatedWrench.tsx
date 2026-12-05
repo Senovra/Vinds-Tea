@@ -14,11 +14,12 @@ export function AnimatedWrench() {
       />
       <span className="absolute inset-3 rounded-full border border-gold/20" />
       <motion.svg
+        className="text-gold"
         width="38"
         height="38"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#C6A45A"
+        stroke="currentColor"
         strokeWidth="1.3"
         strokeLinecap="round"
         strokeLinejoin="round"

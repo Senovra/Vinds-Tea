@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function Spotlight({
   children,
   className,
-  color = "198 164 90",
+  color = "247 248 242",
 }: {
   children: React.ReactNode;
   className?: string;

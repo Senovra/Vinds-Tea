@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { env } from "@/lib/env";
 import { site } from "@/content/site";
+import { theme } from "@/content/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -29,12 +30,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121612",
+  themeColor: "#469D32",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme={theme} suppressHydrationWarning>
+      <head>
+        {env.themeSwitcher && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "try{var t=localStorage.getItem('vinds-theme');if(t==='leaf'||t==='forest')document.documentElement.dataset.theme=t}catch(e){}",
+            }}
+          />
+        )}
+      </head>
       <body>
         <noscript>
           <style>{`.vinds-loader{display:none!important}`}</style>
