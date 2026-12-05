@@ -10,4 +10,6 @@
 
 ## Pages
 - Home: https://vinds-tea.site/
+- About: https://vinds-tea.site/about/
+- Operations: https://vinds-tea.site/operations/
 - Contact: https://vinds-tea.site/contact/

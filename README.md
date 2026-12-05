@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vinds Tea International: corporate website
 
-## Getting Started
+Informational corporate website for Vinds Tea International (Pvt) Ltd. Built by Senovra.
+Live: https://vinds-tea.site/
 
-First, run the development server:
+Stack: Next.js (static export), React, TypeScript, Tailwind CSS v4, Framer Motion, Cloudinary.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Run locally (Windows PowerShell)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    npm install
+    npm run dev        # http://localhost:3000
+    npm run build      # must pass before every push
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy .env.example to .env.local and fill in what you need.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+Pushing to main deploys to GitHub Pages through .github/workflows/deploy-pages.yml.
+See docs/DEPLOYMENT.md. Maintenance mode is a single switch: src/content/maintenance.ts.
 
-To learn more about Next.js, take a look at the following resources:
+## Where to edit things
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See docs/CONTENT-EDITING.md. Content lives in src/content/. Page visibility is in src/content/pages.ts.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rules
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never publish invented facts: history, awards, certifications, statistics, factory details or testimonials
+must come from the client. Record every fact in docs/CONTENT-REGISTER.md.
