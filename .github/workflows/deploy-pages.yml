@@ -30,7 +30,6 @@ jobs:
           NEXT_PUBLIC_ALLOW_INDEXING: "false"
           NEXT_PUBLIC_SHOW_STOCK: "true"
           NEXT_PUBLIC_SHOW_SAMPLES: "true"
-          NEXT_PUBLIC_THEME_SWITCHER: "true"
           NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ vars.CLOUDINARY_CLOUD_NAME }}
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
       - uses: actions/upload-pages-artifact@v3
