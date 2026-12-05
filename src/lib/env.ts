@@ -1,6 +1,6 @@
 import { maintenance } from "@/content/maintenance";
 
-const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE === "true";
+const reviewMode = process.env.NEXT_PUBLIC_REVIEW_MODE === "false";
 
 export const env = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vinds-tea.site",
