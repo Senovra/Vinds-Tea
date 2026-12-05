@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import { OutlineWord } from "@/components/ui/OutlineWord";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { useMotionOk } from "@/hooks/useMotionOk";
+import { AnimatedWrench } from "./AnimatedWrench";
 
 export function MaintenanceScreen() {
   const ok = useMotionOk();
@@ -35,7 +36,7 @@ export function MaintenanceScreen() {
         className="glass-card relative w-full max-w-3xl rounded-[2rem] p-8 text-center md:p-16"
       >
         <OutlineWord className="text-[clamp(3.5rem,13vw,8rem)]" />
-        <div className="mx-auto my-8 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+        <AnimatedWrench />
         <SplitHeading
           as="h1"
           text={maintenance.title}
