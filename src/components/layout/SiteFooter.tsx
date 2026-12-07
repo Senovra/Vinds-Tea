@@ -35,7 +35,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <Spotlight className="bg-ink text-ivory">
+    <Spotlight className="bg-footer text-ivory">
       <footer data-tone="dark">
         <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-24">
           {/* Enquiry band: compact and calm */}

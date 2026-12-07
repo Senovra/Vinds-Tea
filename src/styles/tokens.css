@@ -9,6 +9,7 @@
   --label: #f7f8f2; /* small labels on dark sections */
   --label-light: #2f6b25; /* small labels on light sections */
   --shade: #1b4a16; /* overlays on photos and video */
+  --footer: #173d1a;
 }
 [data-theme="forest"] {
   --surface: #076d42;
@@ -19,6 +20,7 @@
   --label: #dcc27e;
   --label-light: #076d42;
   --shade: #03301e;
+  --footer: #043f27;
 }
 
 @theme {
@@ -32,6 +34,7 @@
   --color-lime: var(--accent-text);
   --color-gold: var(--label);
   --color-gold-deep: var(--label-light);
+  --color-footer: var(--footer);
 
   --color-forest: #24552a;
   --color-ivory: #f7f8f2;
