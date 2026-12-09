@@ -7,6 +7,7 @@ import { RouteGate } from "./RouteGate";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { BrandLoader } from "@/components/loader/BrandLoader";
 import { MaintenanceScreen } from "@/components/maintenance/MaintenanceScreen";
+import { MusicPlayer } from "./MusicPlayer";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   if (env.maintenance) return <MaintenanceScreen />;
@@ -22,7 +23,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <RouteGate>{children}</RouteGate>
       </main>
       <SiteFooter />
-      <ThemeSwitcher />
+            <ThemeSwitcher />
+      <MusicPlayer />
+      
       {env.showSamples && (
         <div className="label fixed bottom-3 left-3 z-[70] bg-white px-3 py-2 text-neutral-800 shadow-lg">
           Design preview · sample content
