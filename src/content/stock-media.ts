@@ -28,12 +28,7 @@ export const stock: Record<string, string> = {
   "operations/chapter-01": u(PEAK, 1600),
   "operations/chapter-02": u(ESTATE, 1600),
   "operations/chapter-03": u(HARVEST, 1600),
-  "operations/factory-01": u(PEAK, 1400),
-  "operations/factory-02": u(ESTATE, 1400),
-  "operations/factory-03": u(HARVEST, 1400),
-  "operations/factory-04": u(PEAK, 1400),
-  "operations/factory-05": u(ESTATE, 1400),
-  "operations/factory-06": u(HARVEST, 1400),
+  
   "history/milestone-01": u(ESTATE, 1600),
   "history/milestone-02": u(PEAK, 1600),
   "history/milestone-03": u(HARVEST, 1600),

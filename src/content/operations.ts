@@ -45,7 +45,7 @@ const sample: Ops = {
     { label: "Team", value: "00" },
     { label: "Markets", value: "00" },
   ],
-  gallery: [1, 2, 3, 4, 5, 6].map((n) => `operations/factory-0${n}`),
+    gallery: [1, 2, 3, 4, 5, 6].map((n) => `operations/factory-0${n}`),
 };
 
 export const operations = pick(live, sample);

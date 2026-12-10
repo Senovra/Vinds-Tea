@@ -1,4 +1,28 @@
-// Point a site slot at a REAL Cloudinary public ID. Slots not listed here use "vinds/<slot>".
-// Example:
-//   "home/hero-drone": { id: "client-folder/drone-estate-01", type: "video" },
-export const mediaMap: Record<string, { id: string; type?: "image" | "video" }> = {};
+// Generated from the Cloudinary contact sheet. Each slot points at a real public ID.
+export const mediaMap: Record<string, { id: string; type?: "image" | "video" }> = {
+  "home/hero-poster": { id: "20261207_191026" },
+  "home/intro-a": { id: "20261207_193332" },
+  "home/intro-b": { id: "20261207_191825" },
+  "home/intro-c": { id: "20261207_193211" },
+  "home/index-manufacture": { id: "20261207_191442" },
+  "home/index-wholesale": { id: "20261207_193157" },
+  "home/index-export": { id: "20261207_193223" },
+  "home/process-01": { id: "20261207_193552" },
+  "home/process-02": { id: "20261207_190912" },
+  "home/process-03": { id: "20261207_191039" },
+  "home/process-04": { id: "20261207_191251" },
+  "home/process-05": { id: "20261207_192701" },
+  "home/process-06": { id: "20261207_193137" },
+  "home/process-07": { id: "20261207_193245" },
+  "about/philosophy": { id: "20261207_193352" },
+  "operations/hero": { id: "20261207_191417" },
+  "operations/chapter-01": { id: "20261207_191845" },
+  "operations/chapter-02": { id: "20261207_193157_copy" },
+  "operations/chapter-03": { id: "20261207_193223_copy" },
+  "operations/factory-01": { id: "20261207_191107" },
+  "operations/factory-02": { id: "20261207_191432" },
+  "operations/factory-03": { id: "20261207_191555" },
+  "operations/factory-04": { id: "20261207_191719" },
+  "operations/factory-05": { id: "20261207_193144" },
+  "operations/factory-06": { id: "20261207_191912" },
+};
