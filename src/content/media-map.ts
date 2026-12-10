@@ -10,7 +10,7 @@ export const mediaMap: Record<string, { id: string; type?: "image" | "video" }> 
   "home/process-01": { id: "20261207_193552" },
   "home/process-02": { id: "20261207_190912" },
   "home/process-03": { id: "20261207_191039" },
-  "home/process-04": { id: "20261207_191251" },
+  "home/process-04": { id: "20261207_191529_copy" },
   "home/process-05": { id: "20261207_192701" },
   "home/process-06": { id: "20261207_193137" },
   "home/process-07": { id: "20261207_193245" },
