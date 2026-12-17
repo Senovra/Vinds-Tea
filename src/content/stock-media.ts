@@ -34,6 +34,7 @@ export const stock: Record<string, string> = {
   "history/milestone-03": u(HARVEST, 1600),
   "history/milestone-04": u(ESTATE, 1600),
   "history/milestone-05": u(PEAK, 1600),
+  "history/milestone-06": u(PEAK, 1600),
 };
 
 // Crop focus so repeated photos feel different.
