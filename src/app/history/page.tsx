@@ -14,7 +14,14 @@ export default function HistoryPage() {
   const ms = history.milestones;
   return (
     <>
-      <PageHero index="02" eyebrow="Our history" title={history.hero.title} intro={history.hero.intro} />
+      {/* The hero photo comes from the slot "history/hero". Paste its link in src/content/media-links.ts */}
+      <PageHero
+        index="02"
+        eyebrow="Our history"
+        title={history.hero.title}
+        intro={history.hero.intro}
+        slot="history/hero"
+      />
       <StoryChapters />
       {ms.length >= 3 && (
         <div id="timeline">

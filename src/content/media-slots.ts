@@ -10,6 +10,7 @@ const known: Record<string, Slot> = {
   "operations/hero": { ratio: "16/9", alt: "Tea estate landscape", label: "Operations hero" },
   "operations/wholesale": { ratio: "3/2", alt: "Wholesale operations", label: "Wholesale" },
   "operations/export": { ratio: "3/2", alt: "Export operations", label: "Export" },
+  "history/hero": { ratio: "4/3", alt: "", label: "History hero" },
 };
 
 export function slotMeta(key: string): Slot {

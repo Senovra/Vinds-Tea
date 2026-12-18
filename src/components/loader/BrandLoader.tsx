@@ -121,12 +121,6 @@ export function BrandLoader() {
             <span className="tabular-nums">{String(count).padStart(3, "0")}</span>
           </div>
         </div>
-        <p
-          className="label absolute bottom-8 text-ivory/40 transition-opacity duration-700"
-          style={{ opacity: count > 0 ? 1 : 0 }}
-        >
-          Click anywhere to skip
-        </p>
       </motion.div>
     </div>
   );

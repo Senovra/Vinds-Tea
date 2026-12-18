@@ -26,11 +26,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <ThemeSwitcher />
       <MusicPlayer />
       
-      {env.showSamples && (
-        <div className="label fixed bottom-3 left-3 z-[70] bg-white px-3 py-2 text-neutral-800 shadow-lg">
-          Design preview · sample content
-        </div>
-      )}
     </>
   );
 }

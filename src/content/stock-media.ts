@@ -28,7 +28,7 @@ export const stock: Record<string, string> = {
   "operations/chapter-01": u(PEAK, 1600),
   "operations/chapter-02": u(ESTATE, 1600),
   "operations/chapter-03": u(HARVEST, 1600),
-  
+  "history/hero": u(ESTATE, 2000),
   "history/milestone-01": u(ESTATE, 1600),
   "history/milestone-02": u(PEAK, 1600),
   "history/milestone-03": u(HARVEST, 1600),
@@ -52,6 +52,7 @@ export const focus: Record<string, string> = {
   "home/process-07": "40% 85%",
   "operations/chapter-02": "70% 40%",
   "operations/chapter-03": "30% 60%",
+  "history/hero": "50% 55%",
   "history/milestone-02": "20% 50%",
   "history/milestone-04": "80% 30%",
 };

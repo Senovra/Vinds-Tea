@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { Blk, FactItem, pad, typo } from "./StoryParts";
 
 const FLIP = 0.45; // share of each leaf's scroll window spent turning (the rest is reading time)
-const VH_PER_LEAF = 85; // scroll distance per page turn
+const VH_PER_LEAF = 65; // scroll distance per page turn
 const ease = (f: number) => (f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2);
 
 function Shell({

@@ -17,27 +17,42 @@ export type Milestone = { year: string; title: string; text: string; slot: strin
 const EASE = [0.76, 0, 0.24, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function YearRoll({ value }: { value: string }) {
+// Longer labels get smaller type so they always fit.
+const yearSize = (s: string) =>
+  s.length <= 5
+    ? "text-[clamp(4.5rem,15vw,14rem)]"
+    : s.length <= 9
+      ? "text-[clamp(3.25rem,10vw,9rem)]"
+      : "text-[clamp(2.75rem,7vw,6.5rem)]";
+
+function YearRoll({ value, k }: { value: string; k: number }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
-        key={value + Math.random()}
-        className="flex"
+        key={k}
         aria-label={value}
+        className="flex flex-wrap gap-x-[0.28em]"
         initial="hidden"
         animate="show"
         exit="out"
-        variants={{ show: { transition: { staggerChildren: 0.06 } }, out: { transition: { staggerChildren: 0.03 } } }}
+        variants={{
+          show: { transition: { staggerChildren: 0.05 } },
+          out: { transition: { staggerChildren: 0.025 } },
+        }}
       >
-        {value.split("").map((ch, i) => (
-          <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em]">
-            <motion.span
-              className="inline-block"
-              variants={{ hidden: { y: "105%" }, show: { y: "0%" }, out: { y: "-105%" } }}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              {ch}
-            </motion.span>
+        {value.split(" ").map((word, wi) => (
+          <span key={wi} aria-hidden="true" className="flex">
+            {word.split("").map((ch, i) => (
+              <span key={i} className="inline-block overflow-hidden pb-[0.08em]">
+                <motion.span
+                  className="inline-block"
+                  variants={{ hidden: { y: "105%" }, show: { y: "0%" }, out: { y: "-105%" } }}
+                  transition={{ duration: 0.7, ease: EASE }}
+                >
+                  {ch}
+                </motion.span>
+              </span>
+            ))}
           </span>
         ))}
       </motion.div>
@@ -95,22 +110,48 @@ export function TimelineReel({ milestones }: { milestones: readonly Milestone[] 
             transition={{ duration: 1.2, ease: EASE }}
           >
             <CloudinaryImage slot={m.slot} fill sizes="100vw" />
-            <div className="absolute inset-0 bg-gradient-to-t from-shade/90 via-shade/30 to-shade/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-shade/90 via-shade/35 to-shade/60" />
           </motion.div>
         </AnimatePresence>
 
-        <div className="relative flex h-full flex-col justify-between px-5 pb-10 pt-28 md:px-10 md:pb-14 md:pt-32">
-          <div className="label flex justify-between">
-            <span>History</span>
-            <span>
-              {pad(idx + 1)} / {pad(n)}
-            </span>
-          </div>
-          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-            <div className="font-display text-[clamp(5rem,20vw,20rem)] leading-[0.82] tracking-[-0.05em]">
-              <YearRoll value={m.year} />
+        <div className="relative flex h-full flex-col justify-between px-5 pb-8 pt-24 md:px-10 md:pb-12 md:pt-28">
+          <div>
+            <div className="label flex justify-between">
+              <span>History</span>
+              <span>
+                {pad(idx + 1)} / {pad(n)}
+              </span>
             </div>
-            <div className="glass-card w-full max-w-md p-6 md:p-8">
+            <nav aria-label="Timeline" className="mt-5">
+              <ol className="flex gap-3 overflow-x-auto md:gap-8 [scrollbar-width:none]">
+                {milestones.map((x, i) => (
+                  <li key={i} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => jump(i)}
+                      aria-current={i === idx}
+                      className={cn(
+                        "label block pb-2 transition-colors duration-300",
+                        i === idx ? "text-lime" : "text-ivory/55 hover:text-ivory"
+                      )}
+                    >
+                      <span className="hidden md:inline">{x.year}</span>
+                      <span className="md:hidden">{pad(i + 1)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <div className="relative h-px bg-ivory/25">
+                <motion.span aria-hidden="true" className="absolute inset-y-0 left-0 bg-lime" style={{ width: fill }} />
+              </div>
+            </nav>
+          </div>
+
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div className={cn("min-w-0 font-display leading-[0.85] tracking-[-0.05em] lg:flex-1", yearSize(m.year))}>
+              <YearRoll value={m.year} k={idx} />
+            </div>
+            <div className="glass-card w-full p-5 md:p-7 lg:w-[26rem] lg:shrink-0">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={idx}
@@ -119,34 +160,13 @@ export function TimelineReel({ milestones }: { milestones: readonly Milestone[] 
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <h2 className="font-display text-3xl tracking-[-0.02em] md:text-4xl">{m.title}</h2>
-                  <p className="mt-3 text-ivory/80">{m.text}</p>
+                  <h2 className="font-display text-2xl tracking-[-0.02em] md:text-4xl">{m.title}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ivory/85 md:text-base">{m.text}</p>
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
         </div>
-
-        <nav aria-label="Timeline" className="absolute right-4 top-1/2 hidden -translate-y-1/2 md:right-8 md:block">
-          <ol className="relative space-y-5 border-l border-ivory/20 pl-5">
-            <motion.span aria-hidden="true" className="absolute -left-px top-0 w-px bg-lime" style={{ height: fill }} />
-            {milestones.map((x, i) => (
-              <li key={i}>
-                <button
-                  type="button"
-                  onClick={() => jump(i)}
-                  aria-current={i === idx}
-                  className={cn(
-                    "label block transition-all duration-300",
-                    i === idx ? "translate-x-1 text-lime" : "text-ivory/50 hover:text-ivory"
-                  )}
-                >
-                  {x.year}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </div>
     </section>
   );
